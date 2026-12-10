@@ -3,8 +3,8 @@
 // continueOnError. Every plugin still running is stopped once the run ends, failure or not.
 import { randomUUID } from 'node:crypto';
 import { userInfo } from 'node:os';
-import { ScriptRunStatus } from './script-runner.type.js';
-import type { ExecuteOptions, RunnerConfig, RunnerLogger, ScriptRunResult } from './script-runner.type.js';
+import { ScriptRunStatus } from './oneshot.type.js';
+import type { ExecuteOptions, RunnerConfig, RunnerLogger, ScriptRunResult } from './oneshot.type.js';
 import { consoleLogger, defaultDescribeError, prefixedLogger } from './logger.js';
 import { createPluginManager, pluginNameOf } from './plugin-manager.js';
 import type { ActivePlugin } from './plugin-manager.js';

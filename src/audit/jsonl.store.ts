@@ -2,8 +2,8 @@
 // to a local file. A start with no finish (a crash, a killed process) reads back as "interrupted".
 import { appendFile, mkdir, readFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { AuditStatus } from '../script-runner.type.js';
-import type { AuditFinishRecord, AuditRecord, AuditStartRecord, AuditStore } from '../script-runner.type.js';
+import { AuditStatus } from '../oneshot.type.js';
+import type { AuditFinishRecord, AuditRecord, AuditStartRecord, AuditStore } from '../oneshot.type.js';
 
 type AuditLine = ({ event: 'start' } & AuditStartRecord) | ({ event: 'finish' } & AuditFinishRecord);
 
@@ -25,7 +25,7 @@ const parseLine = (line: string): AuditLine | undefined => {
 
 /**
  * Creates the JSONL audit store. The folder is created on the first write.
- * @param options.file Path of the .jsonl file, e.g. ".script-runs/runs.jsonl".
+ * @param options.file Path of the .jsonl file, e.g. ".oneshot-runs/runs.jsonl".
  * @returns The audit store.
  */
 export const createJsonlAuditStore = ({ file }: { file: string }): AuditStore => {

@@ -1,5 +1,5 @@
 // Checks a runner config before any command or prompt and collects every problem, not just the first.
-import type { RunnerConfig } from './script-runner.type.js';
+import type { RunnerConfig } from './oneshot.type.js';
 import { pluginNameOf } from './plugin-manager.js';
 
 const duplicatesOf = (names: string[]) => [...new Set(names.filter((name, i) => names.indexOf(name) !== i))];

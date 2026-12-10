@@ -1,4 +1,4 @@
-import type { RunnerLogger } from './script-runner.type.js';
+import type { RunnerLogger } from './oneshot.type.js';
 
 /**
  * A logger that prefixes every line with a label, e.g. "[migrate:verdicts] Found 3 firms".

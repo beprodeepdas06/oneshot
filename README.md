@@ -1,15 +1,15 @@
-# @mindwebs/script-runner
+# @mindwebs/oneshot
 
 A small framework for one-off scripts (seeds, migrations, backfills). A project registers **plugins** (dependencies
 such as a database) and **scripts** (each naming the plugins it `uses`). The runner starts only the plugins a script
 needs, runs scripts in order, supports dry runs and named sequences, records an audit, and returns an exit code.
 
 ```
-npm run script                         # interactive menu (dry run preselected, confirm defaults to No)
-npm run script -- list                 # scripts and sequences; connects nothing
-npm run script -- run <names...> [--dry-run] [--continue-on-error]
-npm run script -- run-sequence <name> [--dry-run] [--continue-on-error]
-npm run script -- history [script] [--limit 20]
+npm run oneshot                        # interactive menu (dry run preselected, confirm defaults to No)
+npm run oneshot -- list                # scripts and sequences; connects nothing
+npm run oneshot -- run <names...> [--dry-run] [--continue-on-error]
+npm run oneshot -- run-sequence <name> [--dry-run] [--continue-on-error]
+npm run oneshot -- history [script] [--limit 20]
 ```
 
 ## Install
@@ -17,7 +17,7 @@ npm run script -- history [script] [--limit 20]
 From the git repo (no registry needed; `prepare` builds `dist/` on install):
 
 ```bash
-npm i git+ssh://git@github.com/mindwebs/script-runner.git#v0.1.0
+npm i git+ssh://git@github.com/beprodeepdas06/oneshot.git#v0.1.0
 ```
 
 Needs Node >= 22.12. ESM only; CommonJS projects can still `require()` it (Node's `require(esm)`).

@@ -1,5 +1,5 @@
 {
-  "name": "@mindwebs/script-runner",
+  "name": "@mindwebs/oneshot",
   "version": "0.1.0",
   "description": "A small framework for one-off scripts (seeds, migrations, backfills): plugins, dry runs, sequences, an interactive CLI and a run audit.",
   "type": "module",
@@ -40,6 +40,6 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/mindwebs/script-runner.git"
+    "url": "git+ssh://git@github.com/beprodeepdas06/oneshot.git"
   }
 }

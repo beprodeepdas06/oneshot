@@ -1,4 +1,4 @@
-// Script runner public types: a project gives the runner plugins, scripts, an audit store and a logger.
+// oneshot public types: a project gives the runner plugins, scripts, an audit store and a logger.
 
 export type RunnerLogger = {
   info: (message: string) => void;

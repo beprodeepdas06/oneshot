@@ -7,7 +7,7 @@ import type {
   ScriptDefinition,
   ScriptHandler,
   ScriptPlugin,
-} from './script-runner.type.js';
+} from './oneshot.type.js';
 
 /**
  * Defines a plugin: how to start, stop and stand in for one dependency (a database, an SDK client, a check).

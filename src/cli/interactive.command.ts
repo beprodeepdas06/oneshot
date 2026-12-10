@@ -3,8 +3,8 @@
 // were ticked in. Dry run is preselected and the final confirm defaults to No. Nothing starts before that confirm.
 import type { Command } from 'commander';
 import { cancel, confirm, intro, isCancel, log, multiselect, note, outro, select } from '@clack/prompts';
-import { ScriptRunStatus } from '../script-runner.type.js';
-import type { AnyPlugin, ScriptRunResult } from '../script-runner.type.js';
+import { ScriptRunStatus } from '../oneshot.type.js';
+import type { AnyPlugin, ScriptRunResult } from '../oneshot.type.js';
 import { allCompleted, executeScripts } from '../executor.js';
 import { resolvePlugins } from '../plugin-manager.js';
 import { historyText, scriptsText, sequencesText } from './output.js';

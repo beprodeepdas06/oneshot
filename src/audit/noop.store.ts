@@ -1,4 +1,4 @@
-import type { AuditStore } from '../script-runner.type.js';
+import type { AuditStore } from '../oneshot.type.js';
 
 /**
  * An audit store that records nothing (the default when a project passes none).

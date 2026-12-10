@@ -1,5 +1,5 @@
 // Plain-text lines for the list and history commands (also shown in the interactive menu).
-import type { AuditRecord, RunnerConfig } from '../script-runner.type.js';
+import type { AuditRecord, RunnerConfig } from '../oneshot.type.js';
 import { pluginNameOf } from '../plugin-manager.js';
 
 /**

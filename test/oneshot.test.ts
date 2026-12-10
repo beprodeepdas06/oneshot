@@ -15,7 +15,7 @@ import {
 } from '../src/index.js';
 import type { AnyPlugin, RunnerConfig, ScriptDefinition } from '../src/index.js';
 
-// Script runner: order, stop on failure, plugin lifecycles, dependencies, dry-run modes,
+// oneshot: order, stop on failure, plugin lifecycles, dependencies, dry-run modes,
 // lazy loading, validation and the JSONL audit. No database: plugins are fakes that record what happened
 
 const events: string[] = [];
@@ -60,7 +60,7 @@ const configWith = (partial: Partial<RunnerConfig>): RunnerConfig => ({
 
 beforeEach(async () => {
   events.length = 0;
-  dir = await mkdtemp(join(tmpdir(), 'script-runner-'));
+  dir = await mkdtemp(join(tmpdir(), 'oneshot-'));
 });
 afterEach(async () => {
   await rm(dir, { recursive: true, force: true });

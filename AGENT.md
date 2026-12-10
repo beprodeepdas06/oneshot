@@ -1,10 +1,10 @@
-# AGENT.md: setting up @mindwebs/script-runner in a project
+# AGENT.md: setting up @mindwebs/oneshot in a project
 
 You are an AI agent adding this package to a project, or changing how the project uses it. Follow the steps in order.
 Ask the user only where a step says to. When a project already has the wiring (step 3), go to "Adding a script" or
 "Adding a plugin" instead.
 
-This file ships inside the package. Read it from `node_modules/@mindwebs/script-runner/AGENT.md`.
+This file ships inside the package. Read it from `node_modules/@mindwebs/oneshot/AGENT.md`.
 
 ## What the package does
 
@@ -36,11 +36,11 @@ Run these checks and report anything that fails before you go on.
 ## Step 2: install
 
 ```bash
-npm i git+ssh://git@github.com/mindwebs/script-runner.git#v0.1.0   # use the tag the user gives, else the latest
+npm i git+ssh://git@github.com/beprodeepdas06/oneshot.git#v0.1.0   # use the tag the user gives, else the latest
 npm i -D tsx                                                       # only if the project has no TS runner
 ```
 
-If installing from git fails with a permissions error, tell the user they need SSH access to the `mindwebs/script-runner`
+If installing from git fails with a permissions error, tell the user they need SSH access to the `beprodeepdas06/oneshot`
 repo. Don't switch to HTTPS with a token.
 
 ## Step 3: create the wiring
@@ -62,8 +62,8 @@ src/scripts/runner/
 
 ```ts
 // The plugins scripts can use. Add a plugin: write plugins/<name>.plugin.ts and add it to the list.
-import { createScriptKit } from '@mindwebs/script-runner';
-import type { KitPluginName, KitScriptHandler } from '@mindwebs/script-runner';
+import { createScriptKit } from '@mindwebs/oneshot';
+import type { KitPluginName, KitScriptHandler } from '@mindwebs/oneshot';
 import { dbPlugin } from './plugins/db.plugin.js';
 
 export const kit = createScriptKit({ plugins: [dbPlugin()] });
@@ -78,7 +78,7 @@ export type ScriptHandler<TUses extends PluginName = never> = KitScriptHandler<t
 
 ```ts
 // Every script the runner can run. Array order = menu order. `load` is a lazy import: nothing loads until it runs.
-import type { SequenceRegistry } from '@mindwebs/script-runner';
+import type { SequenceRegistry } from '@mindwebs/oneshot';
 import { kit } from './kit.js';
 
 export const scripts = [
@@ -98,14 +98,14 @@ export const sequences: SequenceRegistry = {};
 ### `runner.ts`
 
 ```ts
-// Script runner entry: `npm run script` (interactive), or `npm run script -- run|run-sequence|list|history ...`
+// oneshot entry: `npm run oneshot` (interactive), or `npm run oneshot -- run|run-sequence|list|history ...`
 import { join } from 'node:path';
-import { createJsonlAuditStore, runCli } from '@mindwebs/script-runner';
+import { createJsonlAuditStore, runCli } from '@mindwebs/oneshot';
 import { kit } from './kit.js';
 import { scripts, sequences } from './registry.js';
 
 // One JSON line per start and finish, on the machine that ran the script (add the folder to .gitignore)
-const AUDIT_FILE = join(process.env.SCRIPT_RUNS_DIR ?? '.script-runs', 'runs.jsonl');
+const AUDIT_FILE = join(process.env.ONESHOT_RUNS_DIR ?? '.oneshot-runs', 'runs.jsonl');
 
 // Give async loggers time to flush, then force the exit if a handle (pool, socket) is still open
 const EXIT_GRACE_MS = 1000;
@@ -115,7 +115,7 @@ const exit = (code: number) => {
 };
 
 runCli({
-  name: '<project name> script runner',
+  name: '<project name> oneshot',
   plugins: kit.plugins,
   scripts,
   sequences,
@@ -135,12 +135,12 @@ runCli({
 Add to `package.json` (use the project's env-file convention; drop `--env-file` if it loads env some other way):
 
 ```json
-"script": "tsx --env-file=.env src/scripts/runner/runner.ts"
+"oneshot": "tsx --env-file=.env src/scripts/runner/runner.ts"
 ```
 
-If `script` is already taken, use `scripts` or `run-script`, and use that name in step 6.
+If `oneshot` is already taken in `package.json`, pick another name and use it in step 6.
 
-Add `.script-runs/` to `.gitignore`.
+Add `.oneshot-runs/` to `.gitignore`.
 
 ## Step 4: write the plugins
 
@@ -150,7 +150,7 @@ and nothing connects until a script that needs it runs.
 
 ```ts
 // plugins/db.plugin.ts: Mongo via the project's connect function
-import { definePlugin } from '@mindwebs/script-runner';
+import { definePlugin } from '@mindwebs/oneshot';
 import type { Mongoose } from 'mongoose';
 
 export const dbPlugin = () =>
@@ -227,9 +227,9 @@ If the project already has one-off scripts that run as `tsx some-script.ts`:
 Run these. Don't run anything with real writes unless the user asks you to.
 
 ```bash
-npm run script -- list                         # lists every script; connects nothing; exit 0
-npm run script -- run <a-script> --dry-run     # starts its plugins, runs, stops them; exit 0
-npm run script -- history                      # shows the dry run above
+npm run oneshot -- list                         # lists every script; connects nothing; exit 0
+npm run oneshot -- run <a-script> --dry-run     # starts its plugins, runs, stops them; exit 0
+npm run oneshot -- history                      # shows the dry run above
 ```
 
 If the config has a problem (duplicate names, unknown plugins in `uses` or `dependsOn`, cycles, empty descriptions,
@@ -251,7 +251,7 @@ Tell the user which files you created and which commands you ran, with their res
 - **Throw to fail**: a handler that throws marks the script failed. The run stops there unless
   `--continue-on-error` is given.
 - **Don't edit the package** in `node_modules`. If the runner itself needs a change, tell the user. It is made in the
-  `mindwebs/script-runner` repo and released as a new tag.
+  `beprodeepdas06/oneshot` repo and released as a new tag.
 
 ## API reference
 

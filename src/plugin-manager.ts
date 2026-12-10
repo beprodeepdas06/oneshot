@@ -1,7 +1,7 @@
 // Starts and stops plugins for a run: only the ones the scripts use (and their dependencies), dependencies first,
 // each at its lifecycle's points, and always stopped in reverse start order (with a timeout) even after a failure.
-import { PluginLifecycle } from './script-runner.type.js';
-import type { AnyPlugin, PluginContext, PluginUse, RunnerLogger } from './script-runner.type.js';
+import { PluginLifecycle } from './oneshot.type.js';
+import type { AnyPlugin, PluginContext, PluginUse, RunnerLogger } from './oneshot.type.js';
 import { prefixedLogger } from './logger.js';
 
 const DEFAULT_TEARDOWN_TIMEOUT_MS = 5000;
