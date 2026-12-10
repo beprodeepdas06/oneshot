@@ -18,6 +18,8 @@ From the git repo (no registry needed; `prepare` builds `dist/` on install):
 
 ```bash
 npm i git+ssh://git@github.com/beprodeepdas06/oneshot.git#v0.1.0
+# or, without a GitHub SSH key (CI, servers):
+npm i github:beprodeepdas06/oneshot#v0.1.0
 ```
 
 Needs Node >= 22.12. ESM only; CommonJS projects can still `require()` it (Node's `require(esm)`).
@@ -43,5 +45,13 @@ npm test
 npm run build             # dist/
 ```
 
+Keep `package-lock.json` committed, and regenerate it with npm 11 (`npx npm@11 install`). npm 10.9.0, which ships with
+Node 22.12, crashes (`Cannot read properties of null (reading 'edgesOut')`) when it resolves vitest/vite without a
+lockfile. That includes the `prepare` build that runs when a project installs oneshot from git.
+
 Release: bump `version` and `CHANGELOG.md`, commit, tag `vX.Y.Z`, push the tag. Projects pin the tag in their
 dependency URL.
+
+## License
+
+MIT

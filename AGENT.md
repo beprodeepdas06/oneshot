@@ -26,7 +26,7 @@ Run these checks and report anything that fails before you go on.
 | Check | How | If it fails |
 | --- | --- | --- |
 | Node >= 22.12 | `node -v`; check `engines` in `package.json` | Stop. Tell the user the package needs Node 22.12 or later. |
-| Module system | `"type"` in `package.json` | `"module"` (ESM): relative imports need a `.js` extension. Absent or `"commonjs"`: it still works, because Node 22.12+ loads ESM through `require`. In TypeScript, use `"module": "nodenext"` (or `node20`). |
+| Module system | `"type"` in `package.json` | `"module"` (ESM): relative imports need a `.js` extension. Absent or `"commonjs"`: it still works, because Node 22.12+ loads ESM through `require` (Node 22 prints a harmless `ExperimentalWarning` about it). In TypeScript, use `"module": "nodenext"` (or `node20`). |
 | TypeScript or JS | Look for `tsconfig.json` | JS projects: copy the templates below and drop the types. |
 | How TS runs | Look for `tsx` or `ts-node` in `devDependencies` | Without either, add `tsx` as a dev dependency (step 2). |
 | Existing scripts | Look for `scripts/`, `seeds/`, `migrations/` and the `package.json` scripts | Keep them where they are. Step 5 registers them. |
@@ -40,8 +40,8 @@ npm i git+ssh://git@github.com/beprodeepdas06/oneshot.git#v0.1.0   # use the tag
 npm i -D tsx                                                       # only if the project has no TS runner
 ```
 
-If installing from git fails with a permissions error, tell the user they need SSH access to the `beprodeepdas06/oneshot`
-repo. Don't switch to HTTPS with a token.
+The repo is public. If the SSH install fails because the machine has no GitHub SSH key (e.g. CI or a server), use the
+HTTPS form instead, which needs no login: `npm i github:beprodeepdas06/oneshot#v0.1.0`.
 
 ## Step 3: create the wiring
 
